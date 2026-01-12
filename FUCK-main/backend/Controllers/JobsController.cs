@@ -465,5 +465,62 @@ public class JobsController : ControllerBase
             output = result.Output,
             error = result.Error
         });
+
+    [HttpPost("jobs/{jobId}/repair")]
+    public async Task<IActionResult> RepairJob(string jobId)
+    {
+        var job = _jobStore.Get(jobId);
+        if (job == null) return NotFound(new { detail = "Job not found" });
+
+        var files = _artifactStore.GetAllFiles(jobId);
+        if (files.Count == 0)
+        {
+            files = job.Files ?? new Dictionary<string, string>();
+        }
+
+        if (files.Count == 0)
+        {
+            return BadRequest(new { detail = "No files to repair for this job" });
+        }
+
+        var sourceFiles = files.Select(kvp => new SourceFile(kvp.Key, kvp.Value ?? string.Empty)).ToList();
+        var options = new RepairLoopOptions
+        {
+            MaxAttempts = 5,
+            RequireCleanBuild = true,
+            RunTests = false
+        };
+
+        var modelClient = new HybridModelClient();
+        var orchestrator = new RepairOrchestrator(modelClient, options);
+        var outcome = await orchestrator.RunAsync(sourceFiles, testRunner: null, ct: HttpContext.RequestAborted);
+
+        // Update artifacts and job files with repaired versions
+        var updatedFiles = new Dictionary<string, string>();
+        foreach (var f in outcome.FinalFiles)
+        {
+            updatedFiles[f.Path] = f.Content ?? string.Empty;
+            _artifactStore.StoreFile(jobId, f.Path, f.Content ?? string.Empty);
+        }
+
+        _jobStore.Update(jobId, j =>
+        {
+            j.Files = updatedFiles;
+        });
+
+        return Ok(new
+        {
+            success = outcome.Success,
+            attempts = outcome.Attempts.Select(a => new
+            {
+                attemptNumber = a.AttemptNumber,
+                buildSuccess = a.Build.Success,
+                errors = a.Build.Diagnostics.Count(d => d.Severity == "Error"),
+                warnings = a.Build.Diagnostics.Count(d => d.Severity == "Warning")
+            }),
+            lastNotes = outcome.LastModelNotes
+        });
+    }
+
     }
 }
