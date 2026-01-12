@@ -41,7 +41,8 @@ public static class Program
         Console.WriteLine($"🔁 Starting repair loop for '{projectPath}'...");
         Console.WriteLine($"   MaxAttempts={options.MaxAttempts}, RunTests={options.RunTests}, RequireCleanBuild={options.RequireCleanBuild}");
 
-        var modelClient = new OpenAIModelClient();
+        // Prefer local Ollama when configured; fall back to OpenAI.
+        var modelClient = new HybridModelClient();
 
         try
         {
