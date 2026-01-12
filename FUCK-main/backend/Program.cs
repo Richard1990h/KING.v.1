@@ -1172,7 +1172,6 @@ public class CodeExecutionService
         var hasCsproj = files.Keys.Any(f => f.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase));
         var hasJs = files.Keys.Any(f => f.EndsWith(".js", StringComparison.OrdinalIgnoreCase));
         var hasHtml = files.Keys.Any(f => f.EndsWith(".html", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".htm", StringComparison.OrdinalIgnoreCase));
-        var hasPython = files.Keys.Any(f => f.EndsWith(".py", StringComparison.OrdinalIgnoreCase));
 
         // If this looks like a static web project, prefer web execution over C# console output
         if (hasHtml)
