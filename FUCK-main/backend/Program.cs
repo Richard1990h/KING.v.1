@@ -1165,8 +1165,6 @@ public class CodeExecutionService
                 return await ExecuteWebProjectAsync(jobId, files, entryFile);
             if (lower.EndsWith(".js"))
                 return await ExecuteJavaScriptAsync(jobId, files, entryFile);
-            if (lower.EndsWith(".py"))
-                return await ExecutePythonAsync(jobId, files, entryFile);
             if (lower.EndsWith(".csproj"))
                 return await ExecuteCSharpAsync(jobId, files);
         }
