@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: 0 0% 3.5%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 5.5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 5.5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --radius: 0.125rem;
+    
+    /* Custom colors */
+    --ai-active: 160 100% 50%;
+    --agent-planner: 270 70% 65%;
+    --agent-developer: 210 90% 60%;
+    --agent-tester: 30 90% 55%;
+    --success: 160 60% 45%;
+    --warning: 38 92% 50%;
+    --error: 0 84% 60%;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+}
+
+code, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: hsl(0 0% 8%);
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 20%);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(0 0% 30%);
+}
+
+/* Scanlines overlay */
+.scanlines {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    background: 
+        linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.25) 50%),
+        linear-gradient(90deg, rgba(255,0,0,0.04), rgba(0,255,0,0.02), rgba(0,0,255,0.04));
+    background-size: 100% 2px, 3px 100%;
+    z-index: 1000;
+    opacity: 0.15;
+}
+
+/* Terminal-style input */
+.terminal-input {
+    background: hsl(0 0% 5%);
+    border: 1px solid hsl(0 0% 15%);
+    caret-color: hsl(var(--ai-active));
+}
+
+.terminal-input:focus {
+    border-color: hsl(0 0% 25%);
+    outline: none;
+    box-shadow: none;
+}
+
+/* Agent status indicators */
+.agent-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.agent-dot.active {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Live log animation */
+.log-entry {
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* File tree styling */
+.file-tree-item {
+    transition: background-color 0.1s ease;
+}
+
+.file-tree-item:hover {
+    background-color: hsl(0 0% 12%);
+}
+
+.file-tree-item.selected {
+    background-color: hsl(0 0% 15%);
+}
+
+/* Status badges */
+.status-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 2px;
+}
+
+.status-badge.pending { background: hsl(0 0% 20%); color: hsl(0 0% 60%); }
+.status-badge.planning { background: hsl(270 40% 25%); color: hsl(270 70% 70%); }
+.status-badge.running { background: hsl(210 40% 25%); color: hsl(210 90% 70%); }
+.status-badge.validating { background: hsl(30 40% 25%); color: hsl(30 90% 70%); }
+.status-badge.completed { background: hsl(160 40% 20%); color: hsl(160 60% 60%); }
+.status-badge.failed { background: hsl(0 40% 25%); color: hsl(0 70% 65%); }
+
+/* Glow effects */
+.glow-text {
+    text-shadow: 0 0 10px currentColor;
+}
+
+/* Glass panel */
+.glass-panel {
+    backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Code block */
+.code-block {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    tab-size: 2;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+/* Button active state */
+.btn-sharp {
+    border-radius: 2px;
+    transition: transform 75ms ease;
+}
+
+.btn-sharp:active {
+    transform: scale(0.97);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+}

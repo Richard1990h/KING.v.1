@@ -1,0 +1,74 @@
+/* App-specific styles */
+
+/* Override default button styles for sharp edges */
+button {
+  border-radius: 2px !important;
+}
+
+/* Textarea focus state */
+textarea:focus {
+  outline: none;
+}
+
+/* Badge styling */
+.badge {
+  border-radius: 2px;
+}
+
+/* Ensure proper dark mode on all elements */
+* {
+  scrollbar-color: hsl(0 0% 20%) hsl(0 0% 8%);
+}
+
+/* File tree animations */
+.file-tree-item {
+  border-radius: 2px;
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Code preview line numbers */
+.code-block {
+  counter-reset: line;
+}
+
+/* Loading state animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.loading-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(to right, #18181b 4%, #27272a 25%, #18181b 36%);
+  background-size: 1000px 100%;
+}
+
+/* Status indicator glow */
+.status-glow {
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Custom selection color */
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
