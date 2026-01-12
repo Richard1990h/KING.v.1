@@ -1196,9 +1196,6 @@ public class CodeExecutionService
         if (hasJs)
             return await ExecuteJavaScriptAsync(jobId, files, entryFile);
 
-        if (hasPython)
-            return await ExecutePythonAsync(jobId, files, entryFile);
-
         return new ExecutionResult { Success = false, Error = "Unknown project type" };
     }
 
